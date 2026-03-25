@@ -445,6 +445,12 @@ static bool handle_realm_rsi(struct rec *rec, struct rmi_rec_exit *rec_exit)
 	case SMC_RSI_HOST_CALL:
 		handle_rsi_host_call(rec, rec_exit, &res);
 		break;
+	case SMC_RSI_GET_RD_ADDR:
+		handle_rsi_get_rd_addr(rec, &res);
+		break;
+	case SMC_RSI_MAP_MEM:
+		handle_rsi_map_mem(rec, &res);
+		break;
 	default:
 		res.action = UPDATE_REC_RETURN_TO_REALM;
 		res.smc_res.x[0] = SMC_UNKNOWN;

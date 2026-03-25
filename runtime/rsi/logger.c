@@ -48,7 +48,9 @@ static const struct rsi_handler rsi_logger[] = {
 	RSI_FUNCTION(_REALM_CONFIG, 1U, 0U),		/* 0xC4000196 */
 	RSI_FUNCTION(_IPA_STATE_SET, 4U, 2U),		/* 0xC4000197 */
 	RSI_FUNCTION(_IPA_STATE_GET, 2U, 2U),		/* 0xC4000198 */
-	RSI_FUNCTION(_HOST_CALL, 1U, 0U)		/* 0xC4000199 */
+	RSI_FUNCTION(_HOST_CALL, 1U, 0U),		/* 0xC4000199 */
+	RSI_FUNCTION(_GET_RD_ADDR, 0U, 2U),			  /* 0xC40001B0 */
+	RSI_FUNCTION(_MAP_MEM, 4U, 1U),				  /* 0xC40001B1 */
 };
 
 #define RSI_STATUS_STRING(_id)[RSI_##_id] = #_id
@@ -75,7 +77,7 @@ static size_t print_entry(unsigned int id, unsigned long args[],
 	int cnt;
 
 	switch (id) {
-	case SMC_RSI_VERSION ... SMC_RSI_HOST_CALL: {
+	case SMC_RSI_VERSION ... SMC_RSI_MAP_MEM: {
 		const struct rsi_handler *logger = fid_to_rsi_logger(id);
 
 		num = logger->num_args;
@@ -143,7 +145,7 @@ void rsi_log_on_exit(unsigned int function_id, unsigned long args[],
 	int cnt;
 
 	switch (function_id) {
-	case SMC_RSI_VERSION ... SMC_RSI_HOST_CALL: {
+	case SMC_RSI_VERSION ... SMC_RSI_MAP_MEM: {
 		const struct rsi_handler *logger =
 				fid_to_rsi_logger(function_id);
 

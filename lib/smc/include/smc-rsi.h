@@ -229,4 +229,14 @@ struct rsi_host_call {
  */
 #define SMC_RSI_HOST_CALL		SMC64_RSI_FID(U(0x9))
 
+/*
+ * FID: 0xC40001B0
+ */
+#define SMC_RSI_GET_RD_ADDR SMC64_RSI_FID(U(0x20))
+
+/*
+ * FID: 0xC40001B1
+ */
+#define SMC_RSI_MAP_MEM SMC64_RSI_FID(U(0x21))
+
 #endif /* SMC_RSI_H */
